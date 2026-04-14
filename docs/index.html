@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.34">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Latent Trait Measurement and Structural Equation Modeling (Fall 2017; EPSY 906; KU)</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-f23ab18612d661d7bd56dbc0c0fd3817.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1322888c997fad56b0b4d776d35cf542.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#course-information" id="toc-course-information" class="nav-link active" data-scroll-target="#course-information">Course Information</a></li>
+  <li><a href="#brief-course-description" id="toc-brief-course-description" class="nav-link" data-scroll-target="#brief-course-description">Brief Course Description</a></li>
+  <li><a href="#course-materials" id="toc-course-materials" class="nav-link" data-scroll-target="#course-materials">Course Materials</a></li>
+  <li><a href="#helpful-r-links-and-resources" id="toc-helpful-r-links-and-resources" class="nav-link" data-scroll-target="#helpful-r-links-and-resources">Helpful R Links and Resources</a></li>
+  <li><a href="#introduction-to-latent-trait-measurement-and-structural-equation-modeling" id="toc-introduction-to-latent-trait-measurement-and-structural-equation-modeling" class="nav-link" data-scroll-target="#introduction-to-latent-trait-measurement-and-structural-equation-modeling">Introduction to Latent Trait Measurement and Structural Equation Modeling</a></li>
+  <li><a href="#exploratory-factor-analysis-and-principal-components-analysis" id="toc-exploratory-factor-analysis-and-principal-components-analysis" class="nav-link" data-scroll-target="#exploratory-factor-analysis-and-principal-components-analysis">Exploratory Factor Analysis and Principal Components Analysis</a></li>
+  <li><a href="#classical-test-theory-for-scale-reliability-and-validity" id="toc-classical-test-theory-for-scale-reliability-and-validity" class="nav-link" data-scroll-target="#classical-test-theory-for-scale-reliability-and-validity">Classical Test Theory for Scale Reliability and Validity</a></li>
+  <li><a href="#confirmatory-factor-analysis" id="toc-confirmatory-factor-analysis" class="nav-link" data-scroll-target="#confirmatory-factor-analysis">Confirmatory Factor Analysis</a></li>
+  <li><a href="#latent-trait-measurement-models-for-binary-responses" id="toc-latent-trait-measurement-models-for-binary-responses" class="nav-link" data-scroll-target="#latent-trait-measurement-models-for-binary-responses">Latent Trait Measurement Models for Binary Responses</a></li>
+  <li><a href="#latent-trait-measurement-models-for-other-item-responses" id="toc-latent-trait-measurement-models-for-other-item-responses" class="nav-link" data-scroll-target="#latent-trait-measurement-models-for-other-item-responses">Latent Trait Measurement Models for Other Item Responses</a></li>
+  <li><a href="#measurement-invariance-in-cfa-and-differential-item-functioning-in-irtifa" id="toc-measurement-invariance-in-cfa-and-differential-item-functioning-in-irtifa" class="nav-link" data-scroll-target="#measurement-invariance-in-cfa-and-differential-item-functioning-in-irtifa">Measurement Invariance in CFA and Differential Item Functioning in IRT/IFA</a></li>
+  <li><a href="#higher-order-and-method-factor-models" id="toc-higher-order-and-method-factor-models" class="nav-link" data-scroll-target="#higher-order-and-method-factor-models">Higher-Order and Method Factor Models</a></li>
+  <li><a href="#path-models-mediation-and-structural-equation-modeling" id="toc-path-models-mediation-and-structural-equation-modeling" class="nav-link" data-scroll-target="#path-models-mediation-and-structural-equation-modeling">Path Models, Mediation, and Structural Equation Modeling</a></li>
+  <li><a href="#homework-schedule" id="toc-homework-schedule" class="nav-link" data-scroll-target="#homework-schedule">Homework Schedule</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Latent Trait Measurement and Structural Equation Modeling (Fall 2017; EPSY 906; KU)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="course-information" class="level3">
+<h3 class="anchored" data-anchor-id="course-information">Course Information</h3>
+</section>
+<section id="brief-course-description" class="level3">
+<h3 class="anchored" data-anchor-id="brief-course-description">Brief Course Description</h3>
+<p>EPSY 906, Latent Trait Measurement and Structural Equation Models, provides instruction on contemporary measurement theory and latent variable models for scale construction and evaluation, including confirmatory factor analysis, item response modeling, diagnostic classification models, and structural equation modeling. The course is designed to provide details of such models, from statistical underpinnings to how to run many various types of analyses, combining theoretical and practical perspectives.</p>
+<p>As this course is cross-listed with CLDP 948 (taught by Lesa Hoffman of the Child Language Doctoral Program), in an attempt to provide more consistent content, the materials used in this course were created in large part by Lesa Hoffman. For versions of the course taught by Dr.&nbsp;Hoffman, please visit <a href="http://www.lesahoffman.com" class="uri">http://www.lesahoffman.com</a>.</p>
+<p>The course will use the <a href="http://www.r-project.org/">R statistical program</a> with <a href="http://www.rstudio.com/">R Studio</a> and the <a href="http://lavaan.ugent.be/">Lavaan package</a> (Rosseel, 2012) for all computational and data analysis work involved in the course. Additionally, examples will be provided in the Mplus package.</p>
+<p>For all other specific information regarding general course policies, course evaluation rubrics, and grading systems, please see the course syllabus at the link below.</p>
+<p>All readings will be made available via campus OneDrive shared folder. Please email me for an invitation to this folder.</p>
+</section>
+<section id="course-materials" class="level3">
+<h3 class="anchored" data-anchor-id="course-materials">Course Materials</h3>
+<ul>
+<li>Syllabus: <a href="_syllabus/files/sem17epsy906_syllabus.pdf">EPSY 906, Fall 2017 Syllabus</a></li>
+</ul>
+</section>
+<section id="helpful-r-links-and-resources" class="level3">
+<h3 class="anchored" data-anchor-id="helpful-r-links-and-resources">Helpful R Links and Resources</h3>
+</section>
+<section id="introduction-to-latent-trait-measurement-and-structural-equation-modeling" class="level3">
+<h3 class="anchored" data-anchor-id="introduction-to-latent-trait-measurement-and-structural-equation-modeling">Introduction to Latent Trait Measurement and Structural Equation Modeling</h3>
+<ul>
+<li>Lecture 1 Slides: <a href="_lectures/files/EPSY906_Lecture01_Intro_Items.pdf">EPSY906_Lecture01_Intro_Items</a></li>
+<li>Videos:
+<ul>
+<li>22 Aug 2017: <a href="https://youtu.be/XjWNtQPENCs" class="uri">https://youtu.be/XjWNtQPENCs</a></li>
+<li>24 Aug 2017: <a href="https://youtu.be/dx3tt-FB7a8" class="uri">https://youtu.be/dx3tt-FB7a8</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="exploratory-factor-analysis-and-principal-components-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-factor-analysis-and-principal-components-analysis">Exploratory Factor Analysis and Principal Components Analysis</h3>
+<ul>
+<li>Lecture 2 Slides: <a href="_lectures/files/EPSY906_Lecture02_EFA_PCA.pdf">EPSY906_Lecture02_EFA_PCA</a></li>
+<li>Lecture Videos: <a href="https://youtu.be/hW5EYt5Z53M">https://youtu.be/hW5EYt5Z53M</a></li>
+</ul>
+<hr>
+</section>
+<section id="classical-test-theory-for-scale-reliability-and-validity" class="level3">
+<h3 class="anchored" data-anchor-id="classical-test-theory-for-scale-reliability-and-validity">Classical Test Theory for Scale Reliability and Validity</h3>
+<ul>
+<li>Lecture 3 Slides: <a href="_lectures/files/EPSY906_Lecture03_CTT.pdf">EPSY906_Lecture03_CTT</a></li>
+<li>Example 3:
+<ul>
+<li>SPSS/SAS: <a href="_lectures/files/EPSY906_Example03_Alpha.pdf">EPSY906_Example03_Alpha</a></li>
+<li>R: <a href="_lectures/files/EPSY906_Example03_Alpha.html">EPSY906_Example03_Alpha</a></li>
+</ul></li>
+<li>Lecture Videos: Forthcoming</li>
+</ul>
+</section>
+<section id="confirmatory-factor-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="confirmatory-factor-analysis">Confirmatory Factor Analysis</h3>
+<ul>
+<li>Lecture 4 Slides: <a href="_lectures/files/EPSY906_Lecture04_CFA.pdf">EPSY906_Lecture04_CFA</a></li>
+<li>Lecture 4 Examples:
+<ul>
+<li>R Notebook (real data): <a href="_lectures/files/EPSY906_Example04.nb_.html">EPSY906_Example04.nb</a></li>
+<li>R Notebook (simulated data – to try yourself): <a href="_lectures/files/EPSY906_Example04_CFA_simulated.nb_.html">EPSY906_Example04_CFA_simulated.nb</a></li>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example04_CFA.pdf">EPSY906_Example04_CFA</a></li>
+<li>Excel Spreadsheet: <a href="_lectures/files/EPSY906_Example04_CFA.xlsx">EPSY906_Example04_CFA</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example04_Mplus_output.zip">EPSY906_Example04_Mplus_output</a></li>
+</ul></li>
+</ul></li>
+<li>Lecture 4 Videos:
+<ul>
+<li>5 Sep 2017: <a href="https://youtu.be/A1VhVkpI6RU">https://youtu.be/A1VhVkpI6RU</a></li>
+<li>7 Sep 2017: <a href="https://youtu.be/a1zlOOckhT4">https://youtu.be/a1zlOOckhT4</a></li>
+<li>12 Sep 2017: <a href="https://youtu.be/HxjKLIz8OIg">https://youtu.be/HxjKLIz8OIg</a></li>
+<li>14 Sep 2017: <a href="https://youtu.be/V4QjaVurvrk">https://youtu.be/V4QjaVurvrk</a></li>
+<li>19 Sep 2017: <a href="https://youtu.be/gVz5pxHXsvY">https://youtu.be/gVz5pxHXsvY</a></li>
+<li>26 Sep 2017: <a href="https://youtu.be/RVmKRS4qhBM">https://youtu.be/RVmKRS4qhBM</a></li>
+<li>3 Oct 2017: <a href="https://youtu.be/xOIwphfUeps">https://youtu.be/xOIwphfUeps</a></li>
+</ul></li>
+</ul>
+<hr>
+<p>Additional Resources:</p>
+<ul>
+<li>Lectures from Spring 2015:
+<ul>
+<li><a href="http://jonathantemplin.com/introduction-confirmatory-factor-analysis/">Introduction to Confirmatory Factor Analysis</a></li>
+<li><a href="http://jonathantemplin.com/scale-building-cfa/">Scale Building with CFA</a></li>
+<li><a href="http://jonathantemplin.com/multifactor-cfa-differing-factor-covariance-models/">Multifactor CFA and Differing Factor Covariance Models</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="latent-trait-measurement-models-for-binary-responses" class="level3">
+<h3 class="anchored" data-anchor-id="latent-trait-measurement-models-for-binary-responses">Latent Trait Measurement Models for Binary Responses</h3>
+<ul>
+<li>Lecture 5 Slides: <a href="_lectures/files/EPSY906_Lecture05_Binary_Responses.pdf">EPSY906_Lecture05_Binary_Responses</a></li>
+<li>Lecture 5 Examples:
+<ul>
+<li>R Notebook (real data): <a href="_lectures/files/EPSY906_Example05_Binary_IFA-IRT_Models.nb_.html">EPSY906_Example05_Binary_IFA-IRT_Models.nb</a></li>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example05_Binary_IFA-IRT_Models.pdf">EPSY906_Example05_Binary_IFA-IRT_Models</a></li>
+<li>Excel Spreadsheet: <a href="_lectures/files/EPSY906_Example05_06a_IFA-IRT.xlsx">EPSY906_Example05_06a_IFA-IRT</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example05_Mplus_Output.zip">EPSY906_Example05_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Lecture 5 Videos:
+<ul>
+<li>10 Oct 2017: <a href="https://youtu.be/OmIG72wY88I">https://youtu.be/OmIG72wY88I</a></li>
+<li>19 Oct 2017: <a href="https://youtu.be/ZCT38fKamA4">https://youtu.be/ZCT38fKamA4</a></li>
+<li>24 Oct 2017: <a href="https://youtu.be/82JBDTTkoi0">https://youtu.be/82JBDTTkoi0</a></li>
+<li>26 Oct 2017: <a href="https://youtu.be/2jbrECxAgp4">https://youtu.be/2jbrECxAgp4</a></li>
+<li>31 Oct 2017: <a href="https://youtu.be/IR5rRkXwLqw">https://youtu.be/IR5rRkXwLqw</a></li>
+</ul></li>
+</ul>
+<hr>
+<p>Additional Resources:</p>
+<ul>
+<li>Summer 2015 IRT Workshop:
+<ul>
+<li><a href="http://jonathantemplin.com/teaching/methodological-workshops/item-response-theory/item-response-theory-workshop-summer-2015-icpsr/" class="uri">http://jonathantemplin.com/teaching/methodological-workshops/item-response-theory/item-response-theory-workshop-summer-2015-icpsr/</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="latent-trait-measurement-models-for-other-item-responses" class="level3">
+<h3 class="anchored" data-anchor-id="latent-trait-measurement-models-for-other-item-responses">Latent Trait Measurement Models for Other Item Responses</h3>
+<ul>
+<li>Lecture 6 Slides: <a href="_lectures/files/EPSY906_Lecture06_Other_Responses.pdf">EPSY906_Lecture06_Other_Responses</a></li>
+<li>Lecture 6 Example A:
+<ul>
+<li>R Notebook (real data): <a href="_lectures/files/EPSY906_Example6A_Ordinal_IFA_Models.nb_.html">EPSY906_Example6A_Ordinal_IFA_Models.nb</a></li>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY948_Example06a_Ordinal_IFA-IRT_Models.pdf">EPSY948_Example06a_Ordinal_IFA-IRT_Models</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example06a_Mplus_Output.zip">EPSY906_Example06a_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Lecture 6 Example B:
+<ul>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example06b_Non-Normal_Outcome_Models.pdf">EPSY906_Example06b_Non-Normal_Outcome_Models</a></li>
+<li>Excel Spreadsheet: <a href="_lectures/files/EPSY906_Example06b.xlsx">EPSY906_Example06b</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example06b_Mplus_Output.zip">EPSY906_Example06b_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Lecture 6 Videos:
+<ul>
+<li>2 Nov 2017: <a href="https://youtu.be/txIEpF-rXJE">https://youtu.be/txIEpF-rXJE</a></li>
+</ul></li>
+</ul>
+<hr>
+<p>Additional Resources:</p>
+<ul>
+<li>Summer 2015 IRT Workshop:
+<ul>
+<li><a href="http://jonathantemplin.com/teaching/methodological-workshops/item-response-theory/item-response-theory-workshop-summer-2015-icpsr/" class="uri">http://jonathantemplin.com/teaching/methodological-workshops/item-response-theory/item-response-theory-workshop-summer-2015-icpsr/</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="measurement-invariance-in-cfa-and-differential-item-functioning-in-irtifa" class="level3">
+<h3 class="anchored" data-anchor-id="measurement-invariance-in-cfa-and-differential-item-functioning-in-irtifa">Measurement Invariance in CFA and Differential Item Functioning in IRT/IFA</h3>
+<ul>
+<li>Lecture 7 Slides: <a href="_lectures/files/EPSY906_Lecture07_Invariance.pdf">EPSY906_Lecture07_Invariance</a></li>
+<li>Lecture 7 Examples:
+<ul>
+<li>Example 7A (CFA Multiple Group Invariance)
+<ul>
+<li>R Notebook (real data): <a href="_lectures/files/EPSY906_Example07a_CFA_MG_Invariance.nb_.html">EPSY906_Example07a_CFA_MG_Invariance.nb</a></li>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example07a_CFA_MG_Invariance.pdf">EPSY906_Example07a_CFA_MG_Invariance</a></li>
+<li>Excel Spreadsheet: <a href="_lectures/files/EPSY906_Example07a_CFA_MG_Invariance.xlsx">EPSY906_Example07a_CFA_MG_Invariance</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example07a_Mplus_Output.zip">EPSY906_Example07a_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Example 7B (CFA Longitudinal Invariance)
+<ul>
+<li>R Notebook: <a href="_lectures/files/EPSY906_Example07b_CFA_Longitudinal_Invariance.nb_.html">EPSY906_Example07b_CFA_Longitudinal_Invariance.nb</a></li>
+<li>MPlus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example07b_CFA_Longitudinal_Invariance.pdf">EPSY906_Example07b_CFA_Longitudinal_Invariance</a></li>
+<li>Excel Spreadsheet: <a href="_lectures/files/EPSY906_Example07b_CFA_Longitudinal_Invariance.xlsx">EPSY906_Example07b_CFA_Longitudinal_Invariance</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example07b_Mplus_Output.zip">EPSY906_Example07b_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Example 7C (IRT/IFA Limited Information Multiple Group Invariance)
+<ul>
+<li>R Notebook: <a href="_lectures/files/EPSY906_Example07c_IFA_WLSMV_MG_Invariance.nb_.html">EPSY906_Example07c_IFA_WLSMV_MG_Invariance.nb</a></li>
+<li>MPlus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example07c_IFA_WLSMV_MG_Invariance.pdf">EPSY906_Example07c_IFA_WLSMV_MG_Invariance</a></li>
+<li>Excel Spreadsheet: <a href="_lectures/files/EPSY906_Example07c_WLSMV_MG_Invariance.xlsx">EPSY906_Example07c_WLSMV_MG_Invariance</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example07c_Mplus_Output.zip">EPSY906_Example07c_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Example 7D (IRT/IFA Maximum Likelihood Multiple Group Invariance)
+<ul>
+<li>R Notebook: None (option not available in lavaan)</li>
+<li>MPlus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example07d_IFA_ML_MG_Invariance.pdf">EPSY906_Example07d_IFA_ML_MG_Invariance</a></li>
+<li>Excel Spreadsheet: <a href="_lectures/files/EPSY906_Example07d_ML_IFA_MG_Invariance.xlsx">EPSY906_Example07d_ML_IFA_MG_Invariance</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example07d_Mplus_Output.zip">EPSY906_Example07d_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li>Lecture 7 Videos:
+<ul>
+<li>7 Nov 2017: <a href="https://youtu.be/UZFQg4WhnWk" class="uri">https://youtu.be/UZFQg4WhnWk</a></li>
+<li>9 Nov 2017: <a href="https://youtu.be/VogzCyyYXBA" class="uri">https://youtu.be/VogzCyyYXBA</a></li>
+<li>14 Nov 2017: <a href="https://youtu.be/0BR0cZZjIS8" class="uri">https://youtu.be/0BR0cZZjIS8</a></li>
+<li>16 Nov 2017: <a href="https://youtu.be/BB1t26N3IfE" class="uri">https://youtu.be/BB1t26N3IfE</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="higher-order-and-method-factor-models" class="level3">
+<h3 class="anchored" data-anchor-id="higher-order-and-method-factor-models">Higher-Order and Method Factor Models</h3>
+<ul>
+<li>Lecture 8 Slides: <a href="_lectures/files/EPSY906_Lecture08_Higher-Order.pdf">EPSY906_Lecture08_Higher-Order</a></li>
+<li>Lecture 8 Example:
+<ul>
+<li>R Notebook (real data): <a href="_lectures/files/EPSY906_Example08_Higher-Order_Factors.nb_.html">EPSY906_Example08_Higher-Order_Factors.nb</a></li>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example08_Higher-Order_Factors.pdf">EPSY906_Example08_Higher-Order_Factors</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example08_Mplus_Output.zip">EPSY906_Example08_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Lecture 8 Videos:
+<ul>
+<li>28 Nov 2017: <a href="https://youtu.be/CSuxAETjh6w" class="uri">https://youtu.be/CSuxAETjh6w</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="path-models-mediation-and-structural-equation-modeling" class="level3">
+<h3 class="anchored" data-anchor-id="path-models-mediation-and-structural-equation-modeling">Path Models, Mediation, and Structural Equation Modeling</h3>
+<ul>
+<li>Lecture 9 Slides: <a href="_lectures/files/EPSY906_Lecture09_SEM.pdf">EPSY906_Lecture09_SEM</a></li>
+<li>Lecture 9 Examples:
+<ul>
+<li>Example 9A:
+<ul>
+<li>R Notebook (real data): <a href="_lectures/files/EPSY906_Example09a_Path_Mediation.nb_.html">EPSY906_Example09a_Path_Mediation.nb</a></li>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example09a_Path_Mediation.pdf">EPSY906_Example09a_Path_Mediation</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example09a_Mplus_Output.zip">EPSY906_Example09a_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+<li>Example 9C:
+<ul>
+<li>R Notebook (real data): <a href="_lectures/files/EPSY906_Example09c_SEM.nb_.html">EPSY906_Example09c_SEM.nb</a></li>
+<li>Mplus:
+<ul>
+<li>Document: <a href="_lectures/files/EPSY906_Example09c_SEM.pdf">EPSY906_Example09c_SEM</a></li>
+<li>Mplus Output: <a href="_lectures/files/EPSY906_Example09c_Mplus_Output.zip">EPSY906_Example09c_Mplus_Output</a></li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li>Lecture 9 Videos:
+<ul>
+<li>30 Nov 2017: <a href="https://youtu.be/wwslLz1XDcs" class="uri">https://youtu.be/wwslLz1XDcs</a></li>
+<li>5 Dec 2017: <a href="https://youtu.be/bfQWCf0fLSY" class="uri">https://youtu.be/bfQWCf0fLSY</a></li>
+<li>7 Dec 2017: <a href="https://youtu.be/JXB1HHuwxR8" class="uri">https://youtu.be/JXB1HHuwxR8</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="homework-schedule" class="level3">
+<h3 class="anchored" data-anchor-id="homework-schedule">Homework Schedule</h3>
+</section>
+<section id="references" class="level3">
+<h3 class="anchored" data-anchor-id="references">References</h3>
+<p>Bauer, D. J., &amp; Hussong, A. M. (2009). Psychometric approaches for developing commensurate measures across independent studies: Traditional and new models. <em>Psychological Methods, 14</em>(2), 101-125.</p>
+<p>Chen, F., F., West, S. G., &amp; Sousa, K. H. (2006). A comparison of bifactor and second-order models of quality of life. <em>Multivariate Behavioral Research, 41</em>, 189-225.</p>
+<p>Curran, P. J., McGinley, J. S., Bauer, D. J., Hussong, A. M., Burns, A., Chassin, L., Sher, K., &amp; Zucker, R. (2014). A moderated nonlinear factor model for the development of commensurate measures in integrative data analysis. <em>Multivariate Behavioral Research, 49</em>(3), 214-231.</p>
+<p>Embretson, S. E., &amp; Reise, S. T. (2000). <em>Item response theory for psychologists</em>. Mahwah, NJ: Erlbaum.</p>
+<p>Enders, C. K. (2010). <em>Applied missing data analysis</em>. New York, NY: Guilford.</p>
+<p>John, O. P., &amp; Benet-Martinez, V. (2014). Measurement: Reliability, construct validation, and scale construction. In H. T. Reis &amp; C. M. Judd (Eds.), <em>Handbook of research methods in social and personality psychology</em> (pp.&nbsp;473-503, 2^(nd) ed.). New York, NY: Cambridge University Press.</p>
+<p>MacKinnon, D. P. (2008). <em>Introduction to statistical mediation analysis</em>. New York, NY: Routledge Academic.</p>
+<p>Maydeu-Olivares, A. (2015). Evaluating the fit of IRT models. In S. P. Reise &amp; D. A. Revicki (Eds.), <em>Handbook of item response theory modeling</em> (pp.&nbsp;111-127). New York, NY: Taylor &amp; Francis.</p>
+<p>Maydeu-Olivares, A., &amp; Coffman, D. L. (2006). Random intercept item factor analysis. <em>Psychological Methods, 11</em>, 344-362.</p>
+<p>McDonald, R. P. (1999). <em>Test theory: A unified treatment</em>. Mahwah, NJ: Erlbaum.</p>
+<p>Mungas, D., &amp; Reed, B. R. (2000). Application of item response theory for development of a global functioning measure of dementia with linear measurement properties. <em>Statistics in Medicine, 19</em>, 1631-1644.</p>
+<p>Preacher, K. J., &amp; MacCallum, R. C. (2003). Repairing Tom Swift’s electric factor analysis machine. <em>Understanding Statistics, 2</em>(1), 13-43.</p>
+<p>Reise, S. P. (2012). The rediscovery of bifactor measurement models. <em>Multivariate Behavioral Research, 47</em>, 667-696.</p>
+<p>Vandenberg, R. J., &amp; Lance, C. E. (2000). A review and synthesis of the measurement invariance literature: Suggestions, practices, and recommendations for organizational research. <em>Organizational Research Methods, 3</em>(1), 4-69.</p>
+<p>Wirth, R. J., &amp; Edwards, M. C. (2007). Item factor analysis: Current approaches and future directions. <em>Psychological Methods, 12</em>(1), 58-79.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

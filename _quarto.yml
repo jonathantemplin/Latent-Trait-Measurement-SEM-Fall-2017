@@ -1,0 +1,17 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - "_lectures"
+    - "_syllabus"
+
+website:
+  title: "Latent Trait Measurement and Structural Equation Modeling (Fall 2017; EPSY 906; KU)"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+
+editor: visual
